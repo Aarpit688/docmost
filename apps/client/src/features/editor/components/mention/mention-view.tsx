@@ -85,15 +85,19 @@ export default function MentionView(props: NodeViewProps) {
           underline="never"
           className={classes.pageMentionLink}
         >
-          <ActionIcon
-            variant="transparent"
-            color="gray"
-            component="span"
-            size={18}
-            style={{ verticalAlign: "text-bottom" }}
-          >
-            <IconFileDescription size={18} />
-          </ActionIcon>
+          {sharedPage?.page?.icon ? (
+            <span style={{ marginRight: "4px" }}>{sharedPage.page.icon}</span>
+          ) : (
+            <ActionIcon
+              variant="transparent"
+              color="gray"
+              component="span"
+              size={18}
+              style={{ verticalAlign: "text-bottom" }}
+            >
+              <IconFileDescription size={18} />
+            </ActionIcon>
+          )}
           <span className={classes.pageMentionText}>
             {sharePageTitle}
           </span>
@@ -114,15 +118,21 @@ export default function MentionView(props: NodeViewProps) {
           underline="never"
           className={classes.pageMentionLink}
         >
-          <ActionIcon
-            variant="transparent"
-            color="gray"
-            component="span"
-            size={18}
-            style={{ verticalAlign: "text-bottom" }}
-          >
-            <IconFileDescription size={18} />
-          </ActionIcon>
+          {publicPageData.page.icon ? (
+            <span style={{ marginRight: "4px" }}>
+              {publicPageData.page.icon}
+            </span>
+          ) : (
+            <ActionIcon
+              variant="transparent"
+              color="gray"
+              component="span"
+              size={18}
+              style={{ verticalAlign: "text-bottom" }}
+            >
+              <IconFileDescription size={18} />
+            </ActionIcon>
+          )}
           <span className={classes.pageMentionText}>
             {publicPageData.page.title || label}
           </span>
